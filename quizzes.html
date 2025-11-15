@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizzes - Learning Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body class="quizzes">
+
+<header>
+  <h1>📚 Learning Portal</h1>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="courses.html">📖 Courses</a>
+    <a href="quizzes.html" class="active">📝 Quizzes</a>
+    <a href="tutorials.html">🎥 Tutorials</a>
+    <a href="contact.html">📧 Contact</a>
+    <a href="login.html">🔑 Login</a>
+    <a href="register.html">Register</a>
+  </nav>
+</header>
+
+<section class="main-section">
+  <h2>📝 Test Your Knowledge</h2>
+  <p>Choose a topic below to start a quick quiz:</p>
+  <ul>
+    <li><a href="#" onclick="startQuiz('Programming Basics')">Programming Basics Quiz</a></li>
+    <li><a href="#" onclick="startQuiz('Web Development')">Web Development Quiz</a></li>
+    <li><a href="#" onclick="startQuiz('Database Systems')">Database Systems Quiz</a></li>
+  </ul>
+
+  <!-- Quiz container -->
+  <div id="quiz-container" style="display:none; margin-top: 20px;">
+    <h3 id="quiz-topic"></h3>
+    <form id="quiz-form"></form>
+    <button id="submit-quiz" style="margin-top:10px; display:none;" onclick="submitQuiz()">Submit Quiz</button>
+    <p id="quiz-result" style="font-weight:bold; margin-top:15px;"></p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Learning Portal. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

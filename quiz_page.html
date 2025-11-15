@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - Learning Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .quiz-card {
+      background: #f9fff9;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+      max-width: 700px;
+      margin: 30px auto;
+    }
+    .quiz-card h3 {
+      color: #28a745;
+      margin-bottom: 15px;
+    }
+    .quiz-card button {
+      background: #28a745;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .quiz-card button:hover {
+      background: #1c7c34;
+    }
+    .question {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body class="quiz">
+
+<header>
+  <h1>📚 Learning Portal</h1>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="courses.html">📖 Courses</a>
+    <a href="quizzes.html" class="active">📝 Quizzes</a>
+    <a href="tutorials.html">🎥 Tutorials</a>
+    <a href="contact.html">📧 Contact</a>
+    <a href="login.html">🔑 Login</a>
+    <a href="register.html">Register</a>
+  </nav>
+</header>
+
+<section class="main-section">
+  <div class="quiz-card" id="quiz-container">
+    <h3 id="quiz-title">Loading Quiz...</h3>
+    <form id="quiz-form">
+      <!-- Questions will load here dynamically -->
+    </form>
+    <button onclick="submitQuiz()">Submit Quiz</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Learning Portal. All Rights Reserved.</p>
+</footer>
+
+<script>
+  // Check login
+  if (localStorage.getItem("isLoggedIn") !== "true") {
+    alert("Please login first to take quizzes.");
+    window.location.href = "login.html";
+  }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const course = urlParams.get("course") || "Unknown Course";
+  document.getElementById("quiz-title").textContent = `${course} Quiz`;
+
+  // Sample quizzes for each course
+  const quizzes = {
+    "Machine Learning Basics": [
+      {
+        question: "Which is a type of supervised learning?",
+        options: ["Linear Regression", "K-Means", "PCA"],
+        answer: "Linear Regression"
+      },
+      {
+        question: "Which metric is used for classification evaluation?",
+        options: ["RMSE", "Accuracy", "MSE"],
+        answer: "Accuracy"
+      }
+    ],
+    "Database Systems": [
+      {
+        question: "Which SQL command is used to retrieve data?",
+        options: ["SELECT", "INSERT", "UPDATE"],
+        answer: "SELECT"
+      },
+      {
+        question: "Normalization is used for?",
+        options: ["Data Redundancy", "Faster Queries", "Server Maintenance"],
+        answer: "Data Redundancy"
+      }
+    ],
+    "Web Development": [
+      {
+        question: "Which HTML tag is for a paragraph?",
+        options: ["<p>", "<div>", "<span>"],
+        answer: "<p>"
+      },
+      {
+        question: "Which CSS property changes text color?",
+        options: ["background-color", "color", "font-size"],
+        answer: "color"
+      }
+    ],
+    "Data Structures": [
+      {
+        question: "Which data structure uses FIFO?",
+        options: ["Stack", "Queue", "Tree"],
+        answer: "Queue"
+      },
+      {
+        question: "Which is a linear data structure?",
+        options: ["Array", "Graph", "Binary Tree"],
+        answer: "Array"
+      }
+    ]
+  };
+
+  const quizForm = document.getElementById("quiz-form");
+  const selectedQuiz = quizzes[course] || [];
+
+  selectedQuiz.forEach((q, index) => {
+    const div = document.createElement("div");
+    div.classList.add("question");
+
+    const questionTitle = document.createElement("p");
+    questionTitle.textContent = `${index + 1}. ${q.question}`;
+    div.appendChild(questionTitle);
+
+    q.options.forEach(option => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = `q${index}`;
+      input.value = option;
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(option));
+      div.appendChild(label);
+    });
+
+    quizForm.appendChild(div);
+  });
+
+  function submitQuiz() {
+    let score = 0;
+    selectedQuiz.forEach((q, index) => {
+      const selected = document.querySelector(`input[name="q${index}"]:checked`);
+      if (selected && selected.value === q.answer) score++;
+    });
+
+    alert(`You scored ${score} out of ${selectedQuiz.length}`);
+  }
+</script>
+
+</body>
+</html>

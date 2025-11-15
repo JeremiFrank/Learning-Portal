@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Development Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body class="quiz">
+
+<header>
+  <h1>📚 Learning Portal</h1>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="courses.html">📖 Courses</a>
+    <a href="quizzes.html" class="active">📝 Quizzes</a>
+    <a href="tutorials.html">🎥 Tutorials</a>
+    <a href="contact.html">📧 Contact</a>
+    <a href="login.html">🔑 Login</a>
+    <a href="register.html">Register</a>
+  </nav>
+</header>
+
+<section class="main-section">
+  <h2>📝 Web Development Quiz</h2>
+  <form id="web-quiz" onsubmit="submitWebQuiz(event)">
+    <p>1. What does HTML stand for?</p>
+    <input type="radio" name="q1" value="A" required> Hyper Text Markup Language<br>
+    <input type="radio" name="q1" value="B"> Home Tool Markup Language<br>
+    <input type="radio" name="q1" value="C"> Hyperlinks and Text Markup Language<br>
+
+    <p>2. Which tag is used to link a CSS file?</p>
+    <input type="radio" name="q2" value="A" required> &lt;style&gt;<br>
+    <input type="radio" name="q2" value="B"> &lt;link&gt;<br>
+    <input type="radio" name="q2" value="C"> &lt;script&gt;<br>
+
+    <button type="submit">Submit Quiz</button>
+  </form>
+  <p id="quiz-result" style="color:green; margin-top:10px;"></p>
+</section>
+
+<script defer src="assets/js/main.js"></script>
+
+<footer>
+  <p>© 2025 Learning Portal. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
